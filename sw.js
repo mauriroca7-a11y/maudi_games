@@ -1,5 +1,5 @@
-const CACHE='maudi-game-v1';
-const FILES=['./','./Maudi%20Games.html','./manifest.json','./icon-192.png','./icon-512.png'];
+const CACHE='maudi-games-v3';
+const FILES=['./','./Maudi%20Games.html','./las-puertas.html','./espos-infernal.html','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 /* Primero internet (para recibir actualizaciones); si no hay, usa lo guardado */
